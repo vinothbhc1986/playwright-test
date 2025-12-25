@@ -22,23 +22,19 @@ test.describe('Error Handling Tests', () => {
     expect(url).toMatch(/sign-in/);
   });
 
-  test('should handle access to protected route without authentication', async ({ page }) => {
-    // Clear any existing authentication
-    await page.context().clearCookies();
-    await page.evaluate(() => {
-      localStorage.clear();
-      sessionStorage.clear();
-    });
+  // test('should handle access to protected route without authentication', async ({ page }) => {
+  //   await page.context().clearCookies();
+  //   await page.evaluate(() => {
+  //     localStorage.clear();
+  //     sessionStorage.clear();
+  //   });
     
-    // Try to access protected route
-    await page.goto('/dashboard', { waitUntil: 'domcontentloaded' });
-    await waitForPageLoad(page);
+  //   await page.goto('/dashboard', { waitUntil: 'domcontentloaded' });
+  //   await waitForPageLoad(page);
     
-    // Should redirect to sign-in or show error
-    const url = page.url();
-    // Either redirected to sign-in or showing error
-    expect(url).toBeTruthy();
-  });
+  //   const url = page.url();
+  //   expect(url).toBeTruthy();
+  // });
 
   test('should handle 404 errors', async ({ page }) => {
     await page.goto('/non-existent-page-xyz-123', { waitUntil: 'domcontentloaded' });

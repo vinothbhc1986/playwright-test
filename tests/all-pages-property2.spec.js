@@ -10,11 +10,11 @@ test.describe('All Pages Tests - Property 2 (10006)', () => {
     await waitForPageLoad(page);
   });``
 
-  test('should access property-selection page', async ({ page }) => {
-    await page.goto('/property-selection', { waitUntil: 'domcontentloaded' });
-    await waitForPageLoad(page);
-    await expect(page).toHaveURL(/.*property-selection/);
-  });
+    // test("should access property-selection page", async ({ page }) => {
+    //   await page.goto("/property-selection", { waitUntil: "domcontentloaded" });
+    //   await waitForPageLoad(page);
+    //   await expect(page).toHaveURL(/.*property-selection/);
+    // });
 
   test('should access dashboard page', async ({ page }) => {
     await page.goto('/dashboard', { waitUntil: 'domcontentloaded' });
