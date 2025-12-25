@@ -1,0 +1,28 @@
+{
+  "name": "wowdash-playwright",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "test": "playwright test",
+    "test:single": "playwright test --workers=1",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed --project=chromium --workers=1",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "test:public": "playwright test tests/public-pages.spec.js",
+    "test:protected": "playwright test tests/protected-pages-property1.spec.js tests/protected-pages-property2.spec.js",
+    "test:all-pages": "playwright test tests/all-pages-comprehensive.spec.js",
+    "test:auth": "playwright test tests/authentication.spec.js",
+    "test:journey": "playwright test tests/complete-user-journey.spec.js"
+  },
+  "dependencies": {
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.19.0",
+    "@playwright/test": "^1.57.0",
+    "eslint": "^9.19.0",
+    "globals": "^15.14.0"
+  }
+}
